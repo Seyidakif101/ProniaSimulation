@@ -1,0 +1,43 @@
+﻿@model List<ProductGetVM>
+<div class="container">
+    <div class="row">
+        <div>
+            <a class="btn btn-success" asp-action="Create">Create</a>
+        </div>
+ 
+       <table class="table table-striped">
+           <thead>
+               <tr>
+                   <th scope="col">#</th>
+                   <th scope="col">Image</th>
+                   <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Reyting</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">CategoryName</th>
+                    <th scope="col">Actions</th>
+
+               </tr>
+           </thead>
+           <tbody>
+                @foreach(var product in Model)
+                {                    
+                <tr>
+                   <th scope="row">@product.Id</th>
+                   <td><img src="~/assets/images/@product.ImagePath" /></td>
+                   <td>@product.Name</td>
+                   <td>@product.Description</td>
+                   <td>@product.Reyting</td>
+                   <td>@product.Price</td>
+                   <td>@product.CategoryName</td>
+                   <td>
+                            <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger">Delete</a>
+                            <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-warning">Update</a>
+                   </td>
+                    
+               </tr>
+                }
+           </tbody>
+       </table>
+    </div>
+</div>
